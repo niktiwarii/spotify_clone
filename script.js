@@ -1,15 +1,18 @@
 // ===============================
-// CARD → SONG MAPPING
+// SONG LIST (ROOT FILES)
 // ===============================
-const cardSongMap = {
-  card1: "music/1song.mp3",
-  card2: "music/2song.mp3",
-  card3: "music/3song.mp3",
-  card4: "music/4song.mp3",
-  card5: "music/5song.mp3",
-  card6: "music/6song.mp3",
-  card7: "music/7song.mp3",
-};
+const songs = [
+  { card: "card1", src: "./1song.mp3" },
+  { card: "card2", src: "./2song.mp3" },
+  { card: "card3", src: "./3song.mp3" },
+  { card: "card4", src: "./4song.mp3" },
+  { card: "card5", src: "./5song.mp3" },
+  { card: "card6", src: "./6song.mp3" },
+  { card: "card7", src: "./7song.mp3" },
+];
+
+let currentIndex = 0;
+let audio = new Audio(songs[0].src);
 
 // ===============================
 // ELEMENTS
@@ -17,107 +20,115 @@ const cardSongMap = {
 const progressBar = document.querySelector(".progress-bar");
 const currentTimeEl = document.querySelector(".current-time");
 const totalTimeEl = document.querySelector(".tottle-time");
-const playPauseBtn = document.querySelector(".play52");
+const playBtn = document.querySelector(".play52");
+const prevBtn = document.querySelectorAll(".player-control-icon")[0];
+const nextBtn = document.querySelectorAll(".player-control-icon")[4];
 
 // ===============================
-// AUDIO STATE
+// LOAD SONG
 // ===============================
-const audioPlayers = {};
-let currentAudio = null;
+function loadSong(index) {
+  audio.src = songs[index].src;
+  audio.load();
+  highlightCard();
+  audio.play();
+  updatePlayIcon(true);
+}
 
 // ===============================
-// CREATE AUDIO & CARD EVENTS
+// PLAY / PAUSE
 // ===============================
-Object.keys(cardSongMap).forEach((cardClass) => {
-  const audio = new Audio(cardSongMap[cardClass]);
-  audioPlayers[cardClass] = audio;
+playBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play();
+    updatePlayIcon(true);
+  } else {
+    audio.pause();
+    updatePlayIcon(false);
+  }
+});
 
-  const card = document.querySelector(`.${cardClass}`);
+// ===============================
+// NEXT / PREV
+// ===============================
+nextBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % songs.length;
+  loadSong(currentIndex);
+});
+
+prevBtn.addEventListener("click", () => {
+  currentIndex =
+    (currentIndex - 1 + songs.length) % songs.length;
+  loadSong(currentIndex);
+});
+
+// ===============================
+// AUTO NEXT ON END
+// ===============================
+audio.addEventListener("ended", () => {
+  currentIndex = (currentIndex + 1) % songs.length;
+  loadSong(currentIndex);
+});
+
+// ===============================
+// TIME UPDATE
+// ===============================
+audio.addEventListener("timeupdate", () => {
+  progressBar.value = (audio.currentTime / audio.duration) * 100 || 0;
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+// ===============================
+// SEEK BAR
+// ===============================
+progressBar.addEventListener("input", () => {
+  audio.currentTime = (progressBar.value / 100) * audio.duration;
+});
+
+// ===============================
+// CARD CLICK
+// ===============================
+songs.forEach((song, index) => {
+  const card = document.querySelector(`.${song.card}`);
   if (!card) return;
 
   card.addEventListener("click", () => {
-    handleCardClick(audio);
-  });
-
-  // Update progress & time while playing
-  audio.addEventListener("timeupdate", () => {
-    if (audio === currentAudio) updateProgress(audio);
-  });
-
-  // Set duration once metadata loads
-  audio.addEventListener("loadedmetadata", () => {
-    if (audio === currentAudio) {
-      totalTimeEl.textContent = formatTime(audio.duration);
-    }
+    currentIndex = index;
+    loadSong(currentIndex);
   });
 });
 
 // ===============================
-// CARD CLICK LOGIC
+// PLAY ICON SWITCH
 // ===============================
-function handleCardClick(selectedAudio) {
-  // Same song → toggle play/pause
-  if (currentAudio === selectedAudio) {
-    togglePlayPause();
-    return;
-  }
-
-  // Stop previous
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-  }
-
-  // Play new
-  currentAudio = selectedAudio;
-  currentAudio.play();
-  totalTimeEl.textContent = formatTime(currentAudio.duration || 0);
+function updatePlayIcon(isPlaying) {
+  playBtn.style.opacity = isPlaying ? "1" : "0.6";
 }
 
 // ===============================
-// PLAY / PAUSE ICON
+// ACTIVE CARD HIGHLIGHT
 // ===============================
-playPauseBtn.addEventListener("click", () => {
-  togglePlayPause();
-});
+function highlightCard() {
+  document.querySelectorAll(".card").forEach((c) => {
+    c.style.border = "none";
+  });
 
-// ===============================
-// TOGGLE PLAY / PAUSE
-// ===============================
-function togglePlayPause() {
-  if (!currentAudio) return;
-
-  if (currentAudio.paused) {
-    currentAudio.play();
-  } else {
-    currentAudio.pause();
+  const active = document.querySelector(`.${songs[currentIndex].card}`);
+  if (active) {
+    active.style.border = "2px solid #1db954";
   }
 }
 
 // ===============================
-// PROGRESS BAR UPDATE
+// TIME FORMAT
 // ===============================
-function updateProgress(audio) {
-  const progressPercent = (audio.currentTime / audio.duration) * 100;
-  progressBar.value = progressPercent || 0;
-  currentTimeEl.textContent = formatTime(audio.currentTime);
-}
-
-// ===============================
-// SEEK USING PROGRESS BAR
-// ===============================
-progressBar.addEventListener("input", () => {
-  if (!currentAudio) return;
-  currentAudio.currentTime =
-    (progressBar.value / 100) * currentAudio.duration;
-});
-
-// ===============================
-// TIME FORMAT (MM:SS)
-// ===============================
-function formatTime(seconds) {
-  if (isNaN(seconds)) return "00:00";
-  const min = Math.floor(seconds / 60);
-  const sec = Math.floor(seconds % 60);
-  return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+function formatTime(sec) {
+  if (isNaN(sec)) return "00:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
