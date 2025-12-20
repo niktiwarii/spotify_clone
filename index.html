@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spotify - Web Player: Music for everyone</title>
 
-  <link rel="stylesheet" href="./style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="icon" href="./logo.png">
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+  />
+  <link rel="icon" href="./logo.png" />
 </head>
 
 <body>
   <div class="main">
+    <!-- SIDEBAR -->
     <div class="sidebar">
       <div class="nav">
-        <div class="nav-option" style="opacity: 1;">
+        <div class="nav-option" style="opacity: 1">
           <i class="fa-solid fa-house"></i>
           <a href="#">Home</a>
         </div>
@@ -30,7 +37,7 @@
       <div class="library">
         <div class="option">
           <div class="lib-option nav-option">
-            <img src="./library_icon.png">
+            <img src="./library_icon.png" />
             <a href="#">Your library</a>
           </div>
           <div class="icons">
@@ -54,11 +61,12 @@
       </div>
     </div>
 
+    <!-- MAIN CONTENT -->
     <div class="main-content">
       <div class="sticky">
         <div class="sticky-nav-icon">
-          <img src="./backward_icon.png">
-          <img src="./forward_icon.png" class="hide">
+          <img src="./backward_icon.png" />
+          <img src="./forward_icon.png" class="hide" />
         </div>
         <div class="sticky-nav-option">
           <button class="budge nav-item hide">Explore Premium</button>
@@ -73,18 +81,18 @@
       <section class="content-section">
         <h2>Recently Played</h2>
         <div class="card-container">
-          <div class="card">
-            <img src="./card1img.jpeg">
+          <div class="card card1">
+            <img src="./card1img.jpeg" />
             <p class="card-title">Top 50 Global</p>
             <p class="card-info">Your daily update of tracks</p>
           </div>
-          <div class="card">
-            <img src="./card2img.jpeg">
+          <div class="card card2">
+            <img src="./card2img.jpeg" />
             <p class="card-title">Chill Hits</p>
             <p class="card-info">Relax and enjoy</p>
           </div>
-          <div class="card">
-            <img src="./card3img.jpeg">
+          <div class="card card3">
+            <img src="./card3img.jpeg" />
             <p class="card-title">Mood Booster</p>
             <p class="card-info">Feel good vibes</p>
           </div>
@@ -95,13 +103,13 @@
       <section class="content-section">
         <h2>Made For You</h2>
         <div class="card-container">
-          <div class="card">
-            <img src="./card4img.jpeg">
+          <div class="card card4">
+            <img src="./card4img.jpeg" />
             <p class="card-title">Daily Mix</p>
             <p class="card-info">Fresh music everyday</p>
           </div>
-          <div class="card">
-            <img src="./card5img.jpeg">
+          <div class="card card5">
+            <img src="./card5img.jpeg" />
             <p class="card-title">Trending</p>
             <p class="card-info">What’s hot right now</p>
           </div>
@@ -112,32 +120,36 @@
       <section class="content-section">
         <h2>Next To You</h2>
         <div class="card-container">
-          <div class="card">
-            <img src="./card6img.jpeg">
+          <div class="card card6">
+            <img src="./card6img.jpeg" />
             <p class="card-title">Daily Mix</p>
             <p class="card-info">Fresh music everyday</p>
-          </div>
-          <div class="card">
-            <img src="./card5img.jpeg">
-            <p class="card-title">Trending</p>
-            <p class="card-info">What’s hot right now</p>
           </div>
         </div>
       </section>
     </div>
 
+    <!-- MUSIC PLAYER -->
     <div class="music-player">
       <div class="player">
         <div class="player-control">
-          <img src="./player_icon1.png" class="player-control-icon">
-          <img src="./player_icon2.png" class="player-control-icon">
-          <img src="./player_icon3.png" class="player-control-icon" style="height:2rem">
-          <img src="./player_icon4.png" class="player-control-icon">
-          <img src="./player_icon5.png" class="player-control-icon">
+          <img src="./player_icon1.png" class="player-control-icon" />
+          <img src="./player_icon2.png" class="player-control-icon" />
+          <img src="./player_icon3.png" class="player-control-icon" style="height:2rem" />
+          <img src="./player_icon4.png" class="player-control-icon" />
+          <img src="./player_icon5.png" class="player-control-icon" />
+        </div>
+
+        <!-- FIXED PLAYBACK BAR -->
+        <div class="playback-bar">
+          <span class="current-time">00:00</span>
+          <input type="range" class="progress-bar" value="0" />
+          <span class="tottle-time">00:00</span>
         </div>
       </div>
+
       <div class="controls">
-        <img src="./conikk.png" style="height:5rem">
+        <img src="./conikk.png" class="conikk" style="height:5rem" />
       </div>
     </div>
   </div>
@@ -145,3 +157,4 @@
   <script src="./script.js"></script>
 </body>
 </html>
+
