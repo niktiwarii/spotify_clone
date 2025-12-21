@@ -288,3 +288,72 @@ a {
   color: aqua;
   font-weight: 700;
 }
+
+
+
+
+
+
+
+
+
+/* ===============================
+   MOBILE STABILITY FIX (NO UI CHANGE)
+   =============================== */
+@media (max-width: 768px) {
+
+  /* Prevent global overflow issues */
+  body {
+    overflow-x: hidden;
+  }
+
+  .main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* Sidebar becomes scroll-safe */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    margin-right: 0;
+  }
+
+  /* Main content spacing fix */
+  .main-content {
+    padding-bottom: 130px; /* player safety */
+  }
+
+  /* Cards stay readable */
+  .card-container {
+    justify-content: flex-start;
+  }
+
+  .card {
+    width: 45%;
+    min-width: 150px;
+  }
+
+  /* Player does not crush layout */
+  .music-player {
+    height: 90px;
+  }
+
+  .album,
+  .controls {
+    display: none;
+  }
+
+  .player {
+    width: 100%;
+  }
+
+  .player-control-icon {
+    margin-left: 1.2rem;
+  }
+
+  /* Prevent font scaling issues */
+  * {
+    -webkit-text-size-adjust: 100%;
+  }
+}
